@@ -44,7 +44,9 @@ See [`.claude/skills/add-puzzle/SKILL.md`](.claude/skills/add-puzzle/SKILL.md) (
 ## 🛠 Technologies
 
 - Framework: `Angular 22`
-- Testing: `Vitest`
+- Language: `TypeScript 6`
+- Testing: `Vitest 5`
+- Runtime: `Node 26`
 - Deployment: `GitHub Pages`
 
 ---
