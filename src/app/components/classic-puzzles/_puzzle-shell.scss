@@ -1,0 +1,352 @@
+// Everything around the board that the puzzles share: the card, header, info
+// panel, buttons, confirm dialog and solved banner. Each puzzle loads this with
+// its own accent colours and adds its board styles.
+$accent: null !default;
+$accent-deep: null !default;
+$accent-tint: null !default;
+$accent-ink: null !default;
+
+:host {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.widget-container {
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 1.5rem 1.75rem;
+  background: var(--paper-raised);
+  border: 1px solid var(--paper-line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  transition: max-width 0.2s ease;
+}
+
+.widget-container.wide {
+  max-width: 840px;
+}
+
+.widget-container.scores-wide {
+  max-width: 530px;
+}
+
+.view-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $accent-deep;
+}
+
+h1 {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.description {
+  margin-top: 0.4rem;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.info-btn {
+  flex-shrink: 0;
+  background: var(--paper);
+  color: var(--ink-soft);
+  border: 1.5px solid var(--paper-line);
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.info-btn:hover {
+  border-color: $accent;
+  color: $accent-deep;
+}
+
+.info-panel {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--paper-line);
+}
+
+.info-panel h2 {
+  margin-top: 1rem;
+  font-size: 1rem;
+}
+
+.info-panel p {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.info-panel strong {
+  color: var(--ink);
+}
+
+.info-panel .trivia {
+  font-size: 0.82rem;
+  font-style: italic;
+}
+
+.info-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 2.5rem;
+  margin-top: 0.5rem;
+}
+
+.info-col h2:first-child {
+  margin-top: 1rem;
+}
+
+@media (max-width: 680px) {
+  .info-columns {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+.info-panel .new-game-btn {
+  margin-top: 1.25rem;
+}
+
+.meta-row {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--paper-line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.meta-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.solve-btn {
+  background: var(--paper);
+  color: $accent-deep;
+  border: 1.5px solid $accent;
+  border-radius: 999px;
+  padding: 0.6rem 1rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.solve-btn:hover {
+  background: $accent-tint;
+  border-color: $accent-deep;
+}
+
+.solve-btn:active {
+  transform: scale(0.97);
+}
+
+.solve-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+  transform: none;
+  background: var(--paper);
+  border-color: var(--paper-line);
+  color: var(--ink-soft);
+}
+
+.confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(20, 22, 30, 0.55);
+  animation: fade-in 0.15s ease;
+}
+
+.confirm-dialog {
+  width: 100%;
+  max-width: 360px;
+  padding: 1.5rem;
+  background: var(--paper-raised);
+  border: 1px solid var(--paper-line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  animation: pop-in 0.18s ease;
+}
+
+.confirm-dialog h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.confirm-dialog p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.confirm-cancel-btn {
+  background: var(--paper);
+  color: var(--ink-soft);
+  border: 1.5px solid var(--paper-line);
+  border-radius: 999px;
+  padding: 0.55rem 1.1rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.confirm-cancel-btn:hover {
+  border-color: $accent;
+  color: $accent-deep;
+}
+
+.confirm-cancel-btn:active {
+  transform: scale(0.97);
+}
+
+.confirm-ok-btn {
+  background: $accent;
+  color: $accent-ink;
+  border: none;
+  border-radius: 999px;
+  padding: 0.55rem 1.1rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.confirm-ok-btn:hover {
+  background: $accent-deep;
+  color: #fff;
+}
+
+.confirm-ok-btn:active {
+  transform: scale(0.97);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.moves {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.moves strong {
+  margin-left: 0.4rem;
+  color: var(--ink);
+  font-size: 1.1rem;
+}
+
+.new-game-btn {
+  background: $accent;
+  color: $accent-ink;
+  border: none;
+  border-radius: 999px;
+  padding: 0.6rem 1.2rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.new-game-btn:hover {
+  background: $accent-deep;
+  color: #fff;
+}
+
+.new-game-btn:active {
+  transform: scale(0.97);
+}
+
+.solved-banner {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  text-align: center;
+  animation: pop-in 0.3s ease;
+}
+
+.score-ineligible {
+  margin: 0.6rem 0 0;
+  color: var(--coral);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.confirm-dialog p.confirm-warning {
+  margin-top: 0.75rem;
+  color: var(--coral);
+  font-weight: 600;
+}
+
+@keyframes pop-in {
+  from {
+    transform: scale(0.94);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .widget-container {
+    padding: 1.25rem;
+  }
+}
